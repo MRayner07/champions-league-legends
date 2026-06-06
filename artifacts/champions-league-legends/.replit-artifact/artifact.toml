@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Champions League Legends"
+version = "1.0.0"
+id = "artifacts/champions-league-legends"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19507
+
+[services.development]
+run = "pnpm --filter @workspace/champions-league-legends run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/champions-league-legends", "run", "build" ]
+publicDir = "artifacts/champions-league-legends/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19507"
+BASE_PATH = "/"
