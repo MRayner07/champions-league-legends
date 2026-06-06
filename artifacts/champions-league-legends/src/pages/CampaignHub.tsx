@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useParams, useLocation } from "wouter";
 import { useGetCampaign, useGetCampaignMatches, useGetCampaignStats, useGetLeagueTable, useSimulateMatch, getGetCampaignQueryKey, getGetCampaignMatchesQueryKey, getGetCampaignStatsQueryKey, getGetLeagueTableQueryKey } from "@workspace/api-client-react";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,11 @@ export default function CampaignHub() {
 
   const simulateMatch = useSimulateMatch();
 
+  useEffect(() => {
+    if (campaign?.status === "eliminated") setLocation(`/campaign/${id}/eliminated`);
+    if (campaign?.status === "completed") setLocation(`/campaign/${id}/trophy`);
+  }, [campaign?.status, id, setLocation]);
+
   if (isCampaignLoading) {
     return <div className="min-h-screen flex justify-center items-center"><Loader2 className="w-12 h-12 animate-spin text-primary" /></div>;
   }
@@ -27,13 +33,7 @@ export default function CampaignHub() {
     return <div className="min-h-screen flex justify-center items-center">Campaign not found</div>;
   }
 
-  if (campaign.status === "eliminated") {
-    setLocation(`/campaign/${id}/eliminated`);
-    return null;
-  }
-
-  if (campaign.status === "completed") {
-    setLocation(`/campaign/${id}/trophy`);
+  if (campaign.status === "eliminated" || campaign.status === "completed") {
     return null;
   }
 

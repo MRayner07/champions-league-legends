@@ -98,6 +98,7 @@ const players = [
   { name: "Mario Gomez", position: "ST", club: "Bayern Munich", season: "2012-13", overall: 83, pace: 72, shooting: 87, passing: 60, dribbling: 62, defending: 34, physical: 80, leadership: 74, clutch: 80, nationality: "German" },
   { name: "Javi Martinez", position: "CDM", club: "Bayern Munich", season: "2012-13", overall: 83, pace: 65, shooting: 52, passing: 76, dribbling: 62, defending: 85, physical: 84, leadership: 78, clutch: 80, nationality: "Spanish" },
   { name: "Xherdan Shaqiri", position: "RW", club: "Bayern Munich", season: "2012-13", overall: 78, pace: 84, shooting: 76, passing: 72, dribbling: 82, defending: 38, physical: 68, leadership: 68, clutch: 74, nationality: "Swiss" },
+  { name: "Hamit Altintop", position: "CM", club: "Bayern Munich", season: "2012-13", overall: 75, pace: 72, shooting: 68, passing: 74, dribbling: 72, defending: 55, physical: 66, leadership: 70, clutch: 72, nationality: "Turkish" },
 
   // ===== REAL MADRID 2013-14 =====
   { name: "Iker Casillas", position: "GK", club: "Real Madrid", season: "2013-14", overall: 90, pace: 50, shooting: 28, passing: 68, dribbling: 42, defending: 90, physical: 76, leadership: 90, clutch: 92, nationality: "Spanish" },
